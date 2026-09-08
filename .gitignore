@@ -1,24 +1,57 @@
+# =========================
 # Python
+# =========================
+
 __pycache__/
 *.py[cod]
 *.pyo
 
-# Virtual environment
+
+# =========================
+# Virtual Environment
+
 .venv/
 venv/
 env/
 
+
+# =========================
+# Environment / Secrets
+# =========================
+
+.env
+.env.local
+.env.*.local
+
+
+# =========================
 # Django
+# =========================
+
 db.sqlite3
 *.log
 
-# Environment variables
-.env
 
+# =========================
 # IDE
+# =========================
+
 .idea/
 .vscode/
 
+
+# =========================
 # OS
+# =========================
+
 .DS_Store
 Thumbs.db
+
+
+# =========================
+# Python testing / coverage
+# =========================
+
+.pytest_cache/
+.coverage
+htmlcov/
