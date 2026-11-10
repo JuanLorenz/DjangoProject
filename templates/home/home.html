@@ -1,0 +1,647 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - PeerPeerer</title>
+
+    <link rel="stylesheet" href="{% static 'css/home/home.css' %}">
+
+    <style>
+    @font-face {
+        font-family: 'LeagueSpartan';
+        src: url("{% static 'fonts/LeagueSpartan-Bold.ttf' %}") format('truetype');
+        font-weight: 700;
+        font-style: normal;
+    }
+
+    .group-dashboard-title,
+    .group-task-modal-content .modal-title {
+        font-family: 'LeagueSpartan', sans-serif !important;
+        font-weight: 700;
+    }
+
+    /* Notification Badge Dot Container Wrapper */
+    .notification-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+    .notification-badge-dot {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        width: 10px;
+        height: 10px;
+        background-color: #e52529;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    /* Message Flash Alerts */
+    .messages-container {
+        width: 100%;
+        max-width: 600px;
+        margin: 15px auto 0 auto;
+        padding: 0 15px;
+    }
+
+    .alert {
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-family: 'LeagueSpartan', sans-serif;
+        font-size: 16px;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .alert-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    .alert-warning { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+    .alert-info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+
+    .group-code-display {
+        font-size: 16px;
+        color: #68080a;
+        margin-top: 5px;
+        font-family: 'LeagueSpartan', sans-serif;
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- =========================
+         TOP NAVIGATION BAR
+    ========================== -->
+    <header class="topbar">
+
+        <!-- Left side -->
+        <div class="topbar-left">
+            <a href="{% url 'logout' %}" class="logout-button">
+                Logout
+            </a>
+        </div>
+
+        <!-- Center -->
+        <div class="topbar-center">
+            <h1 class="welcome-text">
+                Welcome, {{ user.username }}!
+            </h1>
+        </div>
+
+        <!-- Right side -->
+        <div class="topbar-right">
+
+            <!-- Notifications -->
+            <div class="notification-wrapper">
+                <img
+                    src="{% static 'images/BellIcon.png' %}"
+                    alt="Notifications"
+                    class="notification-icon"
+                    onclick="openModal('notificationModal')"
+                >
+                {% if invitation %}
+                    <span class="notification-badge-dot"></span>
+                {% endif %}
+            </div>
+
+            <!-- User Profile -->
+            <img
+                src="{% static 'images/ProfileIcon.png' %}"
+                alt="Profile"
+                class="profile-icon"
+                onclick="window.location.href='{% url 'user_profile' %}'"
+            >
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         FLASH MESSAGES
+    ========================== -->
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- =========================
+         MAIN DASHBOARD
+    ========================== -->
+    <main class="dashboard">
+
+        {% if membership %}
+
+            <!-- =========================
+                 EXISTING GROUP
+            ========================== -->
+            <section class="group-dashboard" style="text-align: center;">
+
+                <h2 class="group-dashboard-title">
+                    {{ membership.group.group_name }}
+                </h2>
+
+                <p class="group-code-display">
+                    Invite Code: <strong>{{ membership.group.invite_code }}</strong>
+                </p>
+
+                <button
+                    type="button"
+                    class="group-button join-group-button"
+                    style="margin: 20px auto 0 auto;"
+                    onclick="openModal('groupTaskModal')"
+                >
+                    <span class="button-title">
+                        View
+                    </span>
+
+                    <span class="button-plus">
+                        ✓
+                    </span>
+
+                    <span class="button-title">
+                        Tasks
+                    </span>
+                </button>
+
+            </section>
+
+        {% else %}
+
+            <!-- =========================
+                 NO GROUP
+            ========================== -->
+            <section class="group-selection">
+
+                <!-- CREATE GROUP -->
+                <button
+                    type="button"
+                    class="group-button create-group-button"
+                    onclick="openModal('createGroupModal')"
+                >
+                    <span class="button-title">
+                        Create
+                    </span>
+
+                    <span class="button-plus">
+                        +
+                    </span>
+
+                    <span class="button-title">
+                        Group
+                    </span>
+                </button>
+
+                <!-- JOIN GROUP -->
+                <button
+                    type="button"
+                    class="group-button join-group-button"
+                    onclick="openModal('joinGroupModal')"
+                >
+                    <span class="button-title">
+                        Join
+                    </span>
+
+                    <span class="button-plus">
+                        +
+                    </span>
+
+                    <span class="button-title">
+                        Group
+                    </span>
+                </button>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+
+    <!-- =========================================================
+         CREATE GROUP MODAL
+    ========================================================== -->
+    <div id="createGroupModal" class="modal">
+
+        <div class="modal-content">
+
+            <!-- Close button -->
+            <button
+                type="button"
+                class="modal-close"
+                onclick="closeModal('createGroupModal')"
+            >
+                &times;
+            </button>
+
+            <!-- Title -->
+            <h2 class="modal-title">
+                Create Group
+            </h2>
+
+            <!-- Form -->
+            <form
+                method="POST"
+                action="{% url 'create_group' %}"
+            >
+                {% csrf_token %}
+
+                <label
+                    for="group-name"
+                    class="modal-label"
+                >
+                    Group Name
+                </label>
+
+                <input
+                    id="group-name"
+                    type="text"
+                    name="group_name"
+                    class="modal-input"
+                    placeholder="Enter group name"
+                    maxlength="50"
+                    required
+                >
+
+                <label
+                    for="invited-username"
+                    class="modal-label"
+                >
+                    Invite User (Username)
+                </label>
+
+                <input
+                    id="invited-username"
+                    type="text"
+                    name="invited_username"
+                    class="modal-input"
+                    placeholder="Enter username (optional)"
+                >
+
+                <!-- Buttons -->
+                <div class="modal-actions">
+                    <button
+                        type="button"
+                        class="modal-button modal-cancel"
+                        onclick="closeModal('createGroupModal')"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="modal-button modal-confirm"
+                    >
+                        Create
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         JOIN GROUP MODAL
+    ========================================================== -->
+    <div id="joinGroupModal" class="modal">
+
+        <div class="modal-content">
+
+            <!-- Close button -->
+            <button
+                type="button"
+                class="modal-close"
+                onclick="closeModal('joinGroupModal')"
+            >
+                &times;
+            </button>
+
+            <!-- Title -->
+            <h2 class="modal-title">
+                Join Group
+            </h2>
+
+            <!-- Form -->
+            <form
+                method="POST"
+                action="{% url 'join_group' %}"
+            >
+                {% csrf_token %}
+
+                <label
+                    for="invite-code"
+                    class="modal-label"
+                >
+                    Invitation Code
+                </label>
+
+                <input
+                    id="invite-code"
+                    type="text"
+                    name="invite_code"
+                    class="modal-input invite-code-input"
+                    placeholder="XXXXXXXX"
+                    maxlength="8"
+                    required
+                >
+
+                <!-- Buttons -->
+                <div class="modal-actions">
+                    <button
+                        type="button"
+                        class="modal-button modal-cancel"
+                        onclick="closeModal('joinGroupModal')"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="modal-button modal-confirm"
+                    >
+                        Join
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         NOTIFICATION / INVITATION MODAL
+    ========================================================== -->
+    <div id="notificationModal" class="modal">
+
+        <div class="modal-content notification-modal-content">
+
+            <!-- Close button -->
+            <button
+                type="button"
+                class="modal-close"
+                onclick="closeModal('notificationModal')"
+            >
+                &times;
+            </button>
+
+            <!-- Invitation icon -->
+            <div class="invitation-icon">
+                !
+            </div>
+
+            <!-- Title -->
+            <h2 class="modal-title">
+                Group Invitation
+            </h2>
+
+            {% if invitation %}
+
+                <!-- Message -->
+                <p class="invitation-message">
+                    You have been invited to join:
+                </p>
+
+                <!-- Group name -->
+                <p class="invitation-group-name">
+                    {{ invitation.group.group_name }}
+                </p>
+
+                <!-- Invitation code -->
+                <p class="invitation-message">
+                    Invitation Code
+                </p>
+
+                <div class="invitation-code-box">
+                    {{ invitation.group.invite_code }}
+                </div>
+
+                <!-- Invitation actions -->
+                <div class="modal-actions" style="display: flex; gap: 15px; justify-content: center;">
+
+                    <form method="POST" action="{% url 'decline_invitation' invitation.id %}">
+                        {% csrf_token %}
+                        <button
+                            type="submit"
+                            class="modal-button modal-decline"
+                        >
+                            Decline
+                        </button>
+                    </form>
+
+                    <form method="POST" action="{% url 'accept_invitation' invitation.id %}">
+                        {% csrf_token %}
+                        <button
+                            type="submit"
+                            class="modal-button modal-confirm"
+                        >
+                            Accept
+                        </button>
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <p class="invitation-message" style="margin-top: 20px;">
+                    No pending invitations.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         GROUP TASK MODAL
+    ========================================================== -->
+    {% if membership %}
+
+        <div id="groupTaskModal" class="modal">
+
+            <div class="modal-content group-task-modal-content">
+
+                <!-- Close button -->
+                <button
+                    type="button"
+                    class="modal-close"
+                    onclick="closeModal('groupTaskModal')"
+                >
+                    &times;
+                </button>
+
+                <!-- Group title -->
+                <h2 class="modal-title">
+                    {{ membership.group.group_name }}
+                </h2>
+
+                <p class="group-name-display">
+                    Your Tasks
+                </p>
+
+                <!-- ADMIN ONLY: CREATE TASK FORM -->
+                {% if membership.group.admin == user %}
+                    <div class="admin-task-create-section" style="margin: 15px 0 20px 0; padding: 15px; background-color: #f9f9f9; border-radius: 8px; text-align: left;">
+                        <h3 style="font-family: 'LeagueSpartan', sans-serif; font-size: 16px; color: #68080a; margin-bottom: 10px;">
+                            + Add New Group Task
+                        </h3>
+
+                        <form method="POST" action="{% url 'create_task' membership.group.id %}">
+                            {% csrf_token %}
+
+                            <label class="modal-label" for="task_name" style="font-size: 12px; margin-top: 5px;">Task Name</label>
+                            <input
+                                id="task_name"
+                                type="text"
+                                name="task_name"
+                                class="modal-input"
+                                placeholder="Enter task title or description"
+                                required
+                            >
+
+                            <label class="modal-label" for="deadline" style="font-size: 12px; margin-top: 5px;">Deadline</label>
+                            <input
+                                id="deadline"
+                                type="datetime-local"
+                                name="deadline"
+                                class="modal-input"
+                                required
+                            >
+
+                            <button
+                                type="submit"
+                                class="modal-button modal-confirm"
+                                style="margin-top: 10px; width: 100%;"
+                            >
+                                Create Task
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+
+                <!-- Task List -->
+                <div class="task-list">
+
+                    {% for task in membership.group.tasks.all %}
+
+                        <div class="task-item">
+
+                            <div class="task-information">
+                                <p class="task-name" style="{% if task.id in completed_task_ids %}text-decoration: line-through; opacity: 0.6;{% endif %}">
+                                    {{ task.task }}
+                                </p>
+
+                                <p class="task-deadline">
+                                    Deadline: {{ task.deadline|date:"M d, Y h:i A" }}
+                                </p>
+                            </div>
+
+                            <div class="task-checkbox-container">
+                                <form method="POST" action="{% url 'toggle_task' task.id %}" style="margin: 0;">
+                                    {% csrf_token %}
+                                    <input
+                                        type="checkbox"
+                                        class="task-checkbox"
+                                        onchange="this.form.submit()"
+                                        {% if task.id in completed_task_ids %}checked{% endif %}
+                                    >
+                                </form>
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="no-tasks">
+                            No tasks have been created yet.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Group Progress Section -->
+                <div class="member-progress-section" style="margin-top: 25px;">
+
+                    <h3 class="member-progress-title">
+                        Your Progress
+                    </h3>
+
+                    <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; font-family: 'LeagueSpartan', sans-serif;">
+                        <span class="member-name">{{ completed_count }} of {{ total_tasks }} completed</span>
+                        <span class="member-status" style="font-weight: bold; color: #68080a;">{{ progress_percentage }}%</span>
+                    </div>
+
+                    <!-- Progress Bar Container -->
+                    <div style="width: 100%; background-color: #e0e0e0; border-radius: 10px; height: 16px; overflow: hidden;">
+                        <div style="width: {{ progress_percentage }}%; background-color: #68080a; height: 100%; border-radius: 10px; transition: width 0.4s ease;"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =========================================================
+         MODAL JAVASCRIPT
+    ========================================================== -->
+    <script>
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('show');
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('show');
+            }
+        }
+
+        window.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(function(modal) {
+                if (event.target === modal) {
+                    modal.classList.remove('show');
+                }
+            });
+        });
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(function(modal) {
+                    modal.classList.remove('show');
+                });
+            }
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile - PeerPeerer</title>
+
+    <link rel="stylesheet" href="{% static 'css/user_profile/user_profile.css' %}">
+</head>
+
+<body>
+
+    <!-- PROFILE HEADER -->
+    <header class="profile-header">
+        <h1>Profile</h1>
+    </header>
+
+    <!-- PROFILE CONTENT -->
+    <main class="profile-container">
+
+        <div class="profile-card">
+
+            <h2>{{ user.username }}</h2>
+
+            <p class="profile-email">
+                {{ user.email }}
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

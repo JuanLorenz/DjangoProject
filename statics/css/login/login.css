@@ -1,0 +1,194 @@
+@font-face {
+    font-family: 'CosmicOcto';
+    src: url('../../fonts/CosmicOcto-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: 'CosmicOcto';
+    src: url('../../fonts/CosmicOcto-Bold.ttf') format('truetype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'CosmicOcto';
+    src: url('../../fonts/CosmicOcto-Heavy.ttf') format('truetype');
+    font-weight: 900;
+}
+
+@font-face {
+    font-family: 'LeagueSpartan';
+    src: url('../../fonts/LeagueSpartan-Bold.ttf') format('truetype');
+}
+
+body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+body.login{
+    background-image: url("../../images/Login - BG.png");
+}
+
+
+input{
+
+    align-content: center;
+    height: 60px;
+    width: 380px;
+
+    padding: 14px 18px;
+
+    background-color: #0d315a;
+    border: none;
+    border-radius: 25px;
+
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 22px;
+
+    color: white;
+
+    outline: none;
+    box-sizing: border-box;
+}
+
+input::placeholder {
+    font-family: 'LeagueSpartan', sans-serif;
+    font-weight: 500;
+    color: white;
+    opacity: .5;
+    align-content: center;
+}
+
+input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+.login-container {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: 2vh auto auto 4vw;
+}
+
+.input-container{
+    margin-top: 3vh;
+}
+
+.appname-label {
+    font-family: 'CosmicOcto', sans-serif;
+    font-weight: 700;
+
+    font-size: 50px;
+
+    text-align: center;
+    color: #ffffff;
+    text-shadow:
+        3px 3px rgba(0, 0, 0, 0.5);
+
+    margin-bottom: 0;
+}
+
+.link{
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 22px;
+
+    color: white;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.register-link {
+    color: white;
+    transition: color 0.2s ease;
+}
+
+.register-link:hover {
+    color: #cccccc;
+}
+
+button {
+    background-color: #ffffff;
+    border-radius: 25px;
+    border: none;
+
+    color: #730505;
+
+    font-family: 'CosmicOcto', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+
+    padding: 10px 30px;
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+button:hover{
+    color: #a30c0c;
+}
+
+button:active{
+    background-color: #cccccc;
+}
+
+.login-label{
+
+    font-family: 'CosmicOcto', sans-serif;
+    font-weight: 900;
+    font-size: 46px;
+
+    text-align: center;
+    color: #ffffff;
+    text-shadow:
+        2px 2px rgba(0, 0, 0, 0.5);
+
+    margin-bottom: 0;
+    margin-top: 80px;
+}
+
+.regis-label{
+
+    font-family: 'CosmicOcto', sans-serif;
+    font-weight: 900;
+    font-size: 46px;
+
+    text-align: center;
+    color: #ffffff;
+    text-shadow:
+        2px 2px rgba(0, 0, 0, 0.5);
+
+    margin-bottom: 0;
+    margin-top: 10px;
+}
+
+.appname-under {
+    font-family: 'CosmicOcto', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+
+    margin-top: 0;
+    margin-bottom: 20px ;
+
+    text-align: center;
+    color: #ffffff;
+    text-shadow:
+        1px 1px rgba(0, 0, 0, 0.5);
+}
+

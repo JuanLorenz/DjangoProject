@@ -1,0 +1,525 @@
+@font-face {
+    font-family: 'CosmicOcto';
+    src: url('../../fonts/CosmicOcto-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: 'CosmicOcto';
+    src: url('../../fonts/CosmicOcto-Bold.ttf') format('truetype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'CosmicOcto';
+    src: url('../../fonts/CosmicOcto-Heavy.ttf') format('truetype');
+    font-weight: 900;
+}
+
+@font-face {
+    font-family: 'LeagueSpartan';
+    src: url('../../fonts/LeagueSpartan-Bold.ttf') format('truetype');
+}
+
+/* =========================
+   GENERAL PAGE
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar {
+    width: 100%;
+    height: 60px;
+    background-color: #e52529;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.topbar-left {
+    width: 33.33%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 12px;
+}
+
+.logout-button {
+    width: 108px;
+    height: 34px;
+    font-family: 'CosmicOcto', sans-serif;
+    font-weight: 700;
+    background-color: #ffffff;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #68080a;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.logout-button:hover {
+    color: #e52529;
+}
+
+.logout-button:active {
+    background-color: #cccccc;
+}
+
+.topbar-center {
+    width: 33.33%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-text {
+    margin: 0;
+    color: #ffffff;
+    font-size: 26px;
+    font-family: 'LeagueSpartan', sans-serif;
+    text-align: center;
+}
+
+.topbar-right {
+    width: 33.33%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 18px;
+    gap: 15px;
+}
+
+/* Direct image behavior for topbar icons */
+.notification-icon,
+.profile-icon,
+.settings-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    cursor: pointer;
+    background: transparent;
+    transition: 0.2s ease;
+    display: block;
+}
+
+.notification-icon:hover,
+.profile-icon:hover,
+.settings-icon:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================
+   MAIN DASHBOARD
+========================= */
+
+.dashboard {
+    width: 100%;
+    min-height: calc(100vh - 60px);
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.group-selection {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    justify-content: center;
+}
+
+.group-button {
+    width: 180px;
+    height: 180px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'LeagueSpartan', sans-serif;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.create-group-button {
+    background-color: #ffffff;
+    border: 3px solid #e52529;
+    color: #e52529;
+}
+
+.join-group-button {
+    background-color: #e52529;
+    border: 3px solid #e52529;
+    color: #ffffff;
+}
+
+.group-button:hover {
+    transform: translateY(-5px);
+}
+
+.button-title {
+    font-size: 24px;
+}
+
+.button-plus {
+    font-size: 50px;
+    line-height: 50px;
+    margin: 5px 0;
+}
+
+/* =========================
+   MODALS
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.45);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 430px;
+    max-width: 90%;
+    background-color: #ffffff;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    position: relative;
+    font-family: 'LeagueSpartan', sans-serif;
+}
+
+.modal-title {
+    margin: 0 0 25px 0;
+    text-align: center;
+    color: #68080a;
+    font-size: 30px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: none;
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 30px;
+    color: #68080a;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #e52529;
+}
+
+.modal-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #68080a;
+    font-size: 18px;
+}
+
+.modal-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    border: 2px solid #d9d9d9;
+    border-radius: 12px;
+    outline: none;
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.modal-input:focus {
+    border-color: #e52529;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.modal-button {
+    min-width: 120px;
+    height: 45px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 22px;
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.modal-cancel {
+    background-color: #eeeeee;
+    color: #555555;
+}
+
+.modal-cancel:hover {
+    background-color: #dddddd;
+}
+
+.modal-confirm {
+    background-color: #e52529;
+    color: #ffffff;
+}
+
+.modal-confirm:hover {
+    background-color: #c91d21;
+}
+
+.invite-code-input {
+    text-align: center;
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.notification-modal-content {
+    width: 460px;
+    text-align: center;
+}
+
+.invitation-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 15px auto;
+    border-radius: 50%;
+    background-color: #ffe5e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e52529;
+    font-size: 35px;
+}
+
+.invitation-message {
+    margin: 0 0 10px 0;
+    color: #555555;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.invitation-group-name {
+    color: #68080a;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 10px 0 20px 0;
+}
+
+.invitation-code-box {
+    width: 100%;
+    padding: 15px;
+    margin: 15px 0 25px 0;
+    background-color: #f8f8f8;
+    border: 2px dashed #e52529;
+    border-radius: 15px;
+    color: #68080a;
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+.modal-decline {
+    background-color: #ffffff;
+    color: #e52529;
+    border: 2px solid #e52529;
+}
+
+.modal-decline:hover {
+    background-color: #ffe5e5;
+}
+
+.group-task-modal-content {
+    width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.group-name-display {
+    text-align: center;
+    margin-top: -10px;
+    margin-bottom: 25px;
+    color: #e52529;
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 22px;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 18px;
+    border-radius: 15px;
+    background-color: #f8f8f8;
+    border: 2px solid #eeeeee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.task-item:hover {
+    border-color: #e52529;
+}
+
+.task-information {
+    flex: 1;
+}
+
+.task-name {
+    margin: 0 0 5px 0;
+    color: #333333;
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.task-deadline {
+    margin: 0;
+    color: #888888;
+    font-size: 14px;
+}
+
+.task-checkbox-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-checkbox {
+    width: 28px;
+    height: 28px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 3px solid #e52529;
+    border-radius: 7px;
+    background-color: #ffffff;
+    cursor: pointer;
+    position: relative;
+    transition: 0.15s ease;
+}
+
+.task-checkbox:hover {
+    background-color: #ffe5e5;
+}
+
+.task-checkbox:checked {
+    background-color: #e52529;
+}
+
+.task-checkbox:checked::after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.member-progress-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #eeeeee;
+}
+
+.member-progress-title {
+    margin: 0 0 15px 0;
+    color: #68080a;
+    font-size: 21px;
+}
+
+.member-progress {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.member-name {
+    font-size: 17px;
+    color: #444444;
+}
+
+.member-status {
+    font-size: 15px;
+    color: #888888;
+}
+
+.no-tasks {
+    text-align: center;
+    padding: 30px 10px;
+    color: #888888;
+    font-size: 18px;
+}
+
+@media (max-width: 600px) {
+    .group-selection {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .group-button {
+        width: 160px;
+        height: 160px;
+    }
+
+    .modal-content {
+        padding: 25px 20px;
+    }
+
+    .group-task-modal-content {
+        width: 95%;
+    }
+
+    .task-item {
+        padding: 12px;
+    }
+}
