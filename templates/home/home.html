@@ -20,7 +20,7 @@
 
     .group-dashboard-title,
     .group-task-modal-content .modal-title {
-        font-family: 'LeagueSpartan', sans-serif !important;
+        font-family: 'LeagueSpartan', Arial, sans-serif !important;
         font-weight: 700;
     }
 
@@ -53,7 +53,7 @@
     .alert {
         padding: 12px 18px;
         border-radius: 10px;
-        font-family: 'LeagueSpartan', sans-serif;
+        font-family: 'LeagueSpartan', Arial, sans-serif;
         font-size: 16px;
         text-align: center;
         margin-bottom: 10px;
@@ -64,11 +64,179 @@
     .alert-warning { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
     .alert-info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
 
-    .group-code-display {
-        font-size: 16px;
+    /* =========================
+       ACTIVE GROUP DASHBOARD
+    ========================= */
+    .dashboard.dashboard-active {
+        display: block;
+        padding: 32px 20px 60px 20px;
+    }
+
+    .group-dashboard {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
+    .group-header-card {
+        background-color: #ffffff;
+        border: 2px solid #eeeeee;
+        border-radius: 22px;
+        padding: 24px 28px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .group-header-info {
+        text-align: left;
+    }
+
+    .group-dashboard-title {
+        margin: 0 0 10px 0;
+        font-size: 32px;
         color: #68080a;
-        margin-top: 5px;
-        font-family: 'LeagueSpartan', sans-serif;
+    }
+
+    .group-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .group-code-display {
+        display: inline-block;
+        margin: 0;
+        padding: 6px 14px;
+        background-color: #fff2f2;
+        border: 1.5px solid #e52529;
+        border-radius: 20px;
+        font-size: 14px;
+        color: #68080a;
+        font-family: 'LeagueSpartan', Arial, sans-serif;
+    }
+
+    .group-progress-pill {
+        display: inline-block;
+        padding: 6px 14px;
+        background-color: #f4f4f4;
+        border-radius: 20px;
+        font-size: 14px;
+        color: #444444;
+        font-family: 'LeagueSpartan', Arial, sans-serif;
+    }
+
+    .view-tasks-btn {
+        padding: 14px 26px;
+        border-radius: 16px;
+        background-color: #e52529;
+        border: none;
+        color: #ffffff;
+        font-family: 'LeagueSpartan', Arial, sans-serif;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .view-tasks-btn:hover {
+        background-color: #c91d21;
+        transform: translateY(-2px);
+    }
+
+    /* =========================
+       DASHBOARD DATA TABLES
+    ========================= */
+    .dashboard-tables-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin-top: 28px;
+    }
+
+    .data-card {
+        background-color: #ffffff;
+        border: 2px solid #eeeeee;
+        border-radius: 22px;
+        padding: 24px 26px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        text-align: left;
+    }
+
+    .data-card-title {
+        margin: 0 0 6px 0;
+        color: #68080a;
+        font-family: 'LeagueSpartan', Arial, sans-serif;
+        font-size: 22px;
+    }
+
+    .data-card-subtitle {
+        margin: 0 0 18px 0;
+        color: #777777;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+    }
+
+    .data-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 12px;
+        border: 1px solid #eeeeee;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: Arial, sans-serif;
+    }
+
+    .data-table th {
+        background-color: #e52529;
+        color: #ffffff;
+        font-family: 'LeagueSpartan', Arial, sans-serif;
+        text-align: left;
+        padding: 13px 16px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    .data-table td {
+        padding: 13px 16px;
+        border-bottom: 1px solid #eeeeee;
+        color: #333333;
+        font-size: 14px;
+    }
+
+    .data-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .data-table tbody tr:hover td {
+        background-color: #fff6f6;
+    }
+
+    .data-table-empty {
+        text-align: center !important;
+        color: #888888 !important;
+        padding: 26px 12px !important;
+        font-style: italic;
+    }
+
+    @media (max-width: 640px) {
+        .group-header-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .view-tasks-btn {
+            width: 100%;
+            justify-content: center;
+        }
     }
 </style>
 </head>
@@ -140,41 +308,126 @@
     <!-- =========================
          MAIN DASHBOARD
     ========================== -->
-    <main class="dashboard">
+    <main class="dashboard {% if membership and membership.group %}dashboard-active{% endif %}">
 
-        {% if membership %}
+        {% if membership and membership.group %}
 
             <!-- =========================
                  EXISTING GROUP
             ========================== -->
-            <section class="group-dashboard" style="text-align: center;">
+            <section class="group-dashboard">
 
-                <h2 class="group-dashboard-title">
-                    {{ membership.group.group_name }}
-                </h2>
+                <!-- Group Header Card -->
+                <div class="group-header-card">
+                    <div class="group-header-info">
+                        <h2 class="group-dashboard-title">
+                            {{ membership.group.group_name }}
+                        </h2>
 
-                <p class="group-code-display">
-                    Invite Code: <strong>{{ membership.group.invite_code }}</strong>
-                </p>
+                        <div class="group-meta-row">
+                            <p class="group-code-display">
+                                Invite Code: <strong>{{ membership.group.invite_code }}</strong>
+                            </p>
+                            <span class="group-progress-pill">
+                                {{ completed_count }} of {{ total_tasks }} tasks completed ({{ progress_percentage }}%)
+                            </span>
+                        </div>
+                    </div>
 
-                <button
-                    type="button"
-                    class="group-button join-group-button"
-                    style="margin: 20px auto 0 auto;"
-                    onclick="openModal('groupTaskModal')"
-                >
-                    <span class="button-title">
-                        View
-                    </span>
+                    <button
+                        type="button"
+                        class="view-tasks-btn"
+                        onclick="openModal('groupTaskModal')"
+                    >
+                        <span>✓</span>
+                        <span>View Tasks</span>
+                    </button>
+                </div>
 
-                    <span class="button-plus">
-                        ✓
-                    </span>
+                <!-- =========================
+                     PENDING & COMPLETION TABLES
+                ========================== -->
+                <div class="dashboard-tables-grid">
 
-                    <span class="button-title">
-                        Tasks
-                    </span>
-                </button>
+                    <!-- Your Pending Tasks -->
+                    <div class="data-card">
+                        <h3 class="data-card-title">Your Pending Tasks</h3>
+                        <p class="data-card-subtitle">
+                            Tasks in {{ membership.group.group_name }} that you have not completed yet.
+                        </p>
+
+                        <div class="data-table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Task ID</th>
+                                        <th>Task Name</th>
+                                        <th>Deadline</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for task in pending_tasks %}
+                                        <tr>
+                                            <td>#{{ task.id }}</td>
+                                            <td><strong>{{ task.task }}</strong></td>
+                                            <td>{{ task.deadline|date:"M d, Y h:i A" }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="3" class="data-table-empty">
+                                                {% if total_tasks == 0 %}
+                                                    No tasks have been created in this group yet.
+                                                {% else %}
+                                                    All group tasks have been completed!
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Group Task Completion Log -->
+                    <div class="data-card">
+                        <h3 class="data-card-title">Group Task Completion Log</h3>
+                        <p class="data-card-subtitle">
+                            Recent task completions by members of {{ membership.group.group_name }}.
+                        </p>
+
+                        <div class="data-table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Completion ID</th>
+                                        <th>Member</th>
+                                        <th>Task</th>
+                                        <th>Deadline</th>
+                                        <th>Completed At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for completion in group_completions %}
+                                        <tr>
+                                            <td>#{{ completion.id }}</td>
+                                            <td><strong>{{ completion.user.username }}</strong></td>
+                                            <td>{{ completion.task.task }}</td>
+                                            <td>{{ completion.task.deadline|date:"M d, Y h:i A" }}</td>
+                                            <td>{{ completion.completed_at|date:"M d, Y h:i A" }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="5" class="data-table-empty">
+                                                No tasks have been completed in this group yet.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
 
             </section>
 
@@ -473,7 +726,7 @@
     <!-- =========================================================
          GROUP TASK MODAL
     ========================================================== -->
-    {% if membership %}
+    {% if membership and membership.group %}
 
         <div id="groupTaskModal" class="modal">
 

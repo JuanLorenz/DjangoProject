@@ -523,3 +523,88 @@ body {
         padding: 12px;
     }
 }
+
+/* =========================
+   DASHBOARD DATA TABLES
+========================= */
+
+.group-dashboard {
+    width: 92%;
+    max-width: 900px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.dashboard-tables-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 35px;
+    text-align: left;
+}
+
+.data-card {
+    background-color: #ffffff;
+    border: 2px solid #eeeeee;
+    border-radius: 20px;
+    padding: 22px 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.data-card-title {
+    margin: 0 0 6px 0;
+    color: #68080a;
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 22px;
+}
+
+.data-card-subtitle {
+    margin: 0 0 16px 0;
+    color: #777777;
+    font-family: 'LeagueSpartan', sans-serif;
+    font-size: 14px;
+}
+
+.data-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'LeagueSpartan', sans-serif;
+}
+
+.data-table th {
+    background-color: #e52529;
+    color: #ffffff;
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 15px;
+}
+
+.data-table th:first-child {
+    border-top-left-radius: 10px;
+}
+
+.data-table th:last-child {
+    border-top-right-radius: 10px;
+}
+
+.data-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #eeeeee;
+    color: #333333;
+    font-size: 15px;
+}
+
+.data-table tr:hover td {
+    background-color: #fff6f6;
+}
+
+.data-table-empty {
+    text-align: center;
+    color: #888888;
+    padding: 20px 10px;
+}
