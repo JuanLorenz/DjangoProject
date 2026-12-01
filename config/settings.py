@@ -45,7 +45,6 @@ INSTALLED_APPS = [
     'apps.login',
     'apps.home',
     'apps.register',
-    'apps.user_profile',
     'apps.groups',
 ]
 

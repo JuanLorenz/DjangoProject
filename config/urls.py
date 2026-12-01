@@ -23,6 +23,5 @@ urlpatterns = [
     path('', include('apps.login.urls')),
     path('home/', include('apps.home.urls')),
     path('register/', include('apps.register.urls')),
-    path('profile/', include('apps.user_profile.urls')),
     path('groups/', include('apps.groups.urls')),
 ]

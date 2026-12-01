@@ -109,9 +109,7 @@ body {
 }
 
 /* Direct image behavior for topbar icons */
-.notification-icon,
-.profile-icon,
-.settings-icon {
+.notification-icon {
     width: 24px;
     height: 24px;
     object-fit: contain;
@@ -121,9 +119,7 @@ body {
     display: block;
 }
 
-.notification-icon:hover,
-.profile-icon:hover,
-.settings-icon:hover {
+.notification-icon:hover {
     transform: translateY(-2px);
 }
 
